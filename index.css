@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-neutral-950 text-neutral-100 antialiased;
+    font-family: 'Jost', 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Marcellus', Georgia, serif;
+    letter-spacing: 0.01em;
+  }
+  ::selection {
+    @apply bg-amber-300/90 text-neutral-950;
+  }
+}
+
+@layer utilities {
+  .text-gold {
+    @apply text-amber-300;
+  }
+  .bg-gold {
+    @apply bg-amber-400;
+  }
+  .border-gold {
+    @apply border-amber-400/60;
+  }
+  .gold-gradient {
+    background: linear-gradient(135deg, #f6e6b4 0%, #d4af37 40%, #b8860b 75%, #f6e6b4 100%);
+  }
+  .gold-text-gradient {
+    background: linear-gradient(120deg, #f6e6b4, #d4af37, #f6e6b4);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .card-surface {
+    @apply rounded-2xl border border-neutral-800 bg-neutral-900/70;
+  }
+  .input-dark {
+    @apply w-full rounded-lg border border-neutral-700 bg-neutral-900 px-3.5 py-2.5 text-sm text-neutral-100 placeholder-neutral-500 outline-none transition focus:border-amber-400/70 focus:ring-1 focus:ring-amber-400/40;
+  }
+  .label-dark {
+    @apply mb-1.5 block text-xs font-medium uppercase tracking-wider text-neutral-400;
+  }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fadeUp 0.5s ease both;
+}
